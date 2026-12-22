@@ -7,3 +7,7 @@ dbt_packages/
 logs/
 profiles.yml
 .DS_Store
+
+# Downloaded and generated data (rebuilt by the ingest scripts)
+data/
+

@@ -1,0 +1,30 @@
+version: 2
+
+
+sources:
+  - name: abs
+    description: Australian Bureau of Statistics time series spreadsheets, one row per Data1 sheet row.
+    database: AU_JOBS_WAGES
+    schema: RAW
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 35, period: day}
+        error_after: {count: 65, period: day}
+    tables:
+      - name: wpi
+        identifier: ABS_WPI
+        description: Wage Price Index Tables 5b (by industry) and 2b (by state).
+        columns:
+          - name: record
+            description: The whole spreadsheet row as JSON.
+            data_tests:
+              - not_null
+      - name: cpi
+        identifier: ABS_CPI
+        description: Consumer Price Index Table 17, quarterly All groups CPI by capital city.
+        columns:
+          - name: record
+            description: The whole spreadsheet row as JSON.
+            data_tests:
+              - not_null

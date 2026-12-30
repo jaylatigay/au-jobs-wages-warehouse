@@ -1,0 +1,30 @@
+version: 2
+
+
+sources:
+  - name: jsa
+    description: Internet Vacancy Index (IVI) files from Jobs and Skills Australia, one row per spreadsheet row.
+    database: AU_JOBS_WAGES
+    schema: RAW
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 35, period: day}
+        error_after: {count: 65, period: day}
+    tables:
+      - name: ivi_anzsco4_states
+        identifier: JSA_IVI_ANZSCO4_STATES
+        description: ANZSCO 4-digit occupations by state. Three-month average ad counts, one key per month.
+        columns:
+          - name: record
+            description: The whole spreadsheet row as JSON.
+            data_tests:
+              - not_null
+      - name: ivi_anzsco2_regions
+        identifier: JSA_IVI_ANZSCO2_REGIONS
+        description: ANZSCO 2-digit occupations by IVI region, from the Averaged and Indexed sheets.
+        columns:
+          - name: record
+            description: The whole spreadsheet row as JSON.
+            data_tests:
+              - not_null

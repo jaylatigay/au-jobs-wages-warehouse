@@ -30,7 +30,6 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   au_jobs_wages:
     staging:
-      +materialized: view
-      +schema: STAGING
-
+      +materialized: view #builds each model as a snowflake view (stores no data just query)
+      +schema: STAGING    # it tells the pipeline to put the models from models\staging\ to STAGING schema
    

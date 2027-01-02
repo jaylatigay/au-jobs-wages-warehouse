@@ -1,0 +1,41 @@
+version: 2
+
+
+models:
+  - name: stg_jsa__ivi_states
+    description: >
+      Online job ads by ANZSCO 4-digit occupation, state and month.
+      Grain: one row per anzsco_code, state_code and month_start_date.
+      Values are three-month moving averages, not seasonally adjusted.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [anzsco_code, state_code, month_start_date]
+    columns:
+      - name: anzsco_code
+        description: ANZSCO occupation code as text. 0 is the total of all occupations.
+        data_tests:
+          - not_null
+      - name: anzsco_title
+        description: Occupation name as published.
+        data_tests:
+          - not_null
+      - name: state_code
+        description: State or territory. AUST is the national figure, so never sum it with the states.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['AUST', 'NSW', 'VIC', 'QLD', 'SA', 'WA', 'TAS', 'NT', 'ACT']
+      - name: month_start_date
+        description: First day of the month.
+        data_tests:
+          - not_null
+      - name: job_ads_3mth_avg
+        description: Three-month average of new online job ads. NULL when suppressed.
+      - name: is_suppressed
+        description: True when the publisher printed a full stop instead of a number.
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: When the row was loaded into RAW.

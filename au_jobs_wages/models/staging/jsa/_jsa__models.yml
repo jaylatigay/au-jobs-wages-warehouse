@@ -13,7 +13,7 @@ models:
             combination_of_columns: [anzsco_code, state_code, month_start_date]
     columns:
       - name: anzsco_code
-        description: ANZSCO occupation code as text. 0 is the total of all occupations.
+        description: ANZSCO occupation code as text. 0 is the total of all occupations. Occupations without a published code are excluded.
         data_tests:
           - not_null
       - name: anzsco_title

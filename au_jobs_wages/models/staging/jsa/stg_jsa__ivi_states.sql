@@ -22,4 +22,5 @@ SELECT
     coalesce(raw_value = '.', false)    AS is_suppressed,
     loaded_At
 FROM unpivoted
-WHERE month_start_date IS NOT NULL 
+WHERE month_start_date IS NOT NULL
+  AND anzsco_code != '.'   -- 7 occupations have '.' instead of an ANZSCO code and no published values; excluded
